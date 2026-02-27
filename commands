@@ -1,0 +1,36 @@
+.data
+variable_name: (.word) (.ascii) (.asciiz) (.space) variable_value
+
+.text
+main: #label
+	lw where, variable_name #load value
+	li where, value #load imidatelly
+	la where, varaible_name #load adress (for ascii)
+	move where, what
+	slt where, a, b #a<b bool value
+	
+	sw what, O(adress) #strore word
+	
+	mul where, what, what #multiply
+	multu what, what #multiply to low and high
+	add where, what, what #add
+	addi where, what, value #add
+	mfhi where #move from high value
+	mflo where #move from low value
+	sll where, what, how_much #shift left logical
+
+	
+	syscall #execute the intruction in $v0
+		#1 - print word
+		#4 - print ascii
+		#5 - read value and save it in v0
+		#10 - end the program
+		
+	blez what, label #<=0
+	bnez what, label #!=0
+	bgtz what, label #>0
+	bge what, what, label #>=
+	j label #jump
+	jal where #jump, and save current adress in $ra
+	jr adress 
+	
